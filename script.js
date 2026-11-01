@@ -55,6 +55,23 @@ document.querySelectorAll("[data-action]").forEach((bouton) => {
 
 appliquerPreferences();
 
+/* ---------- Photo de profil ---------- */
+
+const photoProfil = document.querySelector(".photo-profil");
+
+// Si la photo est introuvable, on affiche le monogramme à la place
+function afficherMonogramme() {
+  const monogramme = document.createElement("p");
+  monogramme.className = "monogramme";
+  monogramme.setAttribute("aria-hidden", "true");
+  monogramme.textContent = "TF";
+  photoProfil.replaceWith(monogramme);
+}
+
+photoProfil.addEventListener("error", afficherMonogramme);
+// L'erreur a pu se produire avant l'exécution du script
+if (photoProfil.complete && photoProfil.naturalWidth === 0) afficherMonogramme();
+
 /* ---------- Défilement : barre de progression et navbar ---------- */
 
 const barreProgression = document.querySelector(".barre-progression");
@@ -154,22 +171,130 @@ document.addEventListener("pointermove", (evenement) => {
   carte.style.setProperty("--y", `${evenement.clientY - zone.top}px`);
 });
 
+/* ---------- Menu d'accès rapides (clavier et lecteurs d'écran) ---------- */
+
+document.querySelectorAll(".acces-rapides a").forEach((lien) => {
+  lien.addEventListener("click", (evenement) => {
+    const cible = document.querySelector(lien.getAttribute("href"));
+    if (!cible) return;
+
+    // On déplace vraiment le focus : le lecteur d'écran lit alors la cible
+    evenement.preventDefault();
+    cible.setAttribute("tabindex", "-1");
+    cible.focus({ preventScroll: true });
+    cible.scrollIntoView({ behavior: preferences.sansAnimation ? "auto" : "smooth" });
+  });
+});
+
+/* ---------- Menu burger (mobile) ---------- */
+
+const boutonMenu = document.querySelector(".bouton-menu");
+const listeLiens = document.querySelector("#liens-navigation");
+
+function basculerMenu(ouvrir) {
+  listeLiens.classList.toggle("ouvert", ouvrir);
+  boutonMenu.setAttribute("aria-expanded", ouvrir);
+}
+
+boutonMenu.addEventListener("click", () => {
+  basculerMenu(boutonMenu.getAttribute("aria-expanded") !== "true");
+});
+
+// Le menu se ferme après un clic sur un lien ou en dehors de la navigation
+listeLiens.addEventListener("click", (evenement) => {
+  if (evenement.target.closest("a")) basculerMenu(false);
+});
+document.addEventListener("click", (evenement) => {
+  if (!evenement.target.closest(".navigation")) basculerMenu(false);
+});
+
+// La touche Échap ferme le menu et ramène le focus sur le bouton
+document.addEventListener("keydown", (evenement) => {
+  if (evenement.key === "Escape" && listeLiens.classList.contains("ouvert")) {
+    basculerMenu(false);
+    boutonMenu.focus();
+  }
+});
+
+// Si l'écran devient assez large, on referme le menu mobile
+window.matchMedia("(min-width: 40.01rem)").addEventListener("change", (evenement) => {
+  if (evenement.matches) basculerMenu(false);
+});
+
 /* ---------- Projets : données, affichage et filtres ---------- */
 
-// Pour ajouter un projet, copiez un objet et renseignez le champ "lien"
+// Pour ajouter un projet, copiez un objet. Pour une capture : image: "images/mon-projet.jpg" et texteAlternatif: "ce que montre la capture"
 const projets = [
   {
-    titre: "Refonte du site OGI",
+    titre: "Refonte du site OGI77",
     categorie: "Web",
-    description: "Audit du site existant (UX, accessibilité, SEO) puis refonte en HTML, CSS et JavaScript à partir de maquettes Figma.",
+    description: "Site complet en HTML, CSS et JavaScript à partir de maquettes Figma : carrousel accessible, menu burger et pages internes. Réalisé pendant mon stage.",
     outils: ["HTML", "CSS", "JavaScript", "Figma"],
+    image: "",
+    texteAlternatif: "",
     lien: "",
   },
   {
-    titre: "Sites web de MMI",
+    titre: "Audit du site ogi77.fr",
+    categorie: "Accessibilité",
+    description: "Rapport d’audit sur l’UX, l’accessibilité (RGAA et WCAG), le SEO, la technique et le design, avec les points forts et les points à corriger.",
+    outils: ["RGAA", "WCAG", "SEO"],
+    image: "",
+    texteAlternatif: "",
+    lien: "",
+  },
+  {
+    titre: "Site du Marathon des Sables Handisport",
     categorie: "Web",
-    description: "Sites réalisés pendant les projets universitaires, du HTML et CSS jusqu’au PHP.",
-    outils: ["HTML", "CSS", "JavaScript", "PHP"],
+    description: "Site vitrine de plusieurs pages pour le projet MDSH 2027, réalisé en équipe de 4, avec une parallaxe 3D en CSS pur sur l’accueil.",
+    outils: ["HTML", "CSS", "JavaScript"],
+    image: "",
+    texteAlternatif: "",
+    lien: "",
+  },
+  {
+    titre: "ChocoVentory",
+    categorie: "Web",
+    description: "Gestion d’un stock de chocolats : base de données avec chocolats, marques et catégories, formulaire d’ajout et tri en JavaScript.",
+    outils: ["PHP", "MySQL", "JavaScript"],
+    image: "",
+    texteAlternatif: "",
+    lien: "",
+  },
+  {
+    titre: "TutoBrico",
+    categorie: "Web",
+    description: "Mini-blog de bricolage en PHP, organisé en modèle, vues et contrôleurs, avec une base de données MySQL via PDO.",
+    outils: ["PHP", "MySQL", "CSS"],
+    image: "",
+    texteAlternatif: "",
+    lien: "",
+  },
+  {
+    titre: "Internet Facile",
+    categorie: "Web",
+    description: "Site WordPress : compositions de blocs Gutenberg, grille de cartes d’événements en HTML et CSS, police intégrée avec @font-face.",
+    outils: ["WordPress", "HTML", "CSS"],
+    image: "",
+    texteAlternatif: "",
+    lien: "https://internet-facile.ferreira.projetsmmichamps.fr",
+  },
+  {
+    titre: "DATA'SOUND",
+    categorie: "Design",
+    description: "Dataviz sur la musique avec l’API Discogs : nombre de sorties par genre, de 1970 à 2020, avec un curseur d’années. Projet en cours.",
+    outils: ["Figma", "API Discogs"],
+    image: "",
+    texteAlternatif: "",
+    lien: "",
+  },
+  {
+    titre: "Tri par restriction alimentaire",
+    categorie: "Design",
+    description: "Projet UX : persona, user flow et zoning d’une fonctionnalité qui trie les recettes selon les restrictions alimentaires.",
+    outils: ["FigJam"],
+    image: "",
+    texteAlternatif: "",
     lien: "",
   },
   {
@@ -177,6 +302,8 @@ const projets = [
     categorie: "Design",
     description: "Prototype d’une application mobile fictive contre le gaspillage alimentaire, réalisé en groupe.",
     outils: ["Figma"],
+    image: "",
+    texteAlternatif: "",
     lien: "",
   },
   {
@@ -184,6 +311,8 @@ const projets = [
     categorie: "Design",
     description: "Livret conçu puis imprimé dans le cadre d’un projet individuel.",
     outils: ["InDesign", "Photoshop"],
+    image: "",
+    texteAlternatif: "",
     lien: "",
   },
   {
@@ -191,6 +320,8 @@ const projets = [
     categorie: "Vidéo",
     description: "Making-of vertical 9:16 pour les réseaux sociaux, tourné avec un DJI Ronin et un Canon EOS R100.",
     outils: ["DJI Ronin", "Canon EOS R100"],
+    image: "",
+    texteAlternatif: "",
     lien: "",
   },
 ];
@@ -206,11 +337,12 @@ function afficherProjets(categorie) {
     .map(
       (projet) => `
         <li class="carte carte-projet">
+          ${projet.image ? `<img class="image-projet" src="${projet.image}" alt="${projet.texteAlternatif || `Capture d’écran du projet ${projet.titre}`}" width="1200" height="750" loading="lazy">` : ""}
           <span class="categorie-projet">${projet.categorie}</span>
           <h3>${projet.titre}</h3>
-          <p>${projet.description}</p>
+          <p class="resume-projet">${projet.description}</p>
           <ul class="pastilles">${projet.outils.map((outil) => `<li>${outil}</li>`).join("")}</ul>
-          ${projet.lien ? `<a class="lien-projet" href="${projet.lien}">Voir le projet<span class="sr-seulement"> ${projet.titre}</span></a>` : ""}
+          <button class="bouton bouton-secondaire" type="button" data-projet="${projets.indexOf(projet)}">Voir le détail<span class="sr-seulement"> du projet ${projet.titre}</span></button>
         </li>`
     )
     .join("");
@@ -227,3 +359,59 @@ boutonsFiltre.forEach((bouton) => {
 });
 
 afficherProjets("Tous");
+
+// Une capture introuvable (nom de fichier erroné) est retirée au lieu d'afficher une image cassée
+grilleProjets.addEventListener("error", (evenement) => {
+  if (evenement.target.matches(".image-projet")) evenement.target.remove();
+}, true);
+
+/* ---------- Fenêtre de détail d'un projet ---------- */
+
+const fenetreProjet = document.querySelector("#fenetre-projet");
+const imageFenetre = document.querySelector("#image-fenetre");
+let boutonDeclencheur = null;
+
+function ouvrirFenetre(bouton) {
+  const projet = projets[bouton.dataset.projet];
+  boutonDeclencheur = bouton;
+
+  document.querySelector("#categorie-fenetre").textContent = projet.categorie;
+  document.querySelector("#titre-fenetre").textContent = projet.titre;
+  document.querySelector("#description-fenetre").textContent = projet.description;
+
+  imageFenetre.hidden = !projet.image;
+  if (projet.image) {
+    imageFenetre.src = projet.image;
+    imageFenetre.alt = projet.texteAlternatif || `Capture d’écran du projet ${projet.titre}`;
+  }
+  document.querySelector("#outils-fenetre").innerHTML = projet.outils.map((outil) => `<li>${outil}</li>`).join("");
+  document.querySelector("#lien-fenetre").innerHTML = projet.lien
+    ? `<a class="bouton bouton-principal" href="${projet.lien}">Visiter le site<span class="sr-seulement"> ${projet.titre}</span></a>`
+    : "";
+
+  // showModal() bloque le reste de la page et piège le focus dans la fenêtre
+  racine.classList.add("fenetre-ouverte");
+  fenetreProjet.showModal();
+}
+
+// Un seul écouteur pour toutes les cartes (délégation d'événements)
+grilleProjets.addEventListener("click", (evenement) => {
+  const bouton = evenement.target.closest("[data-projet]");
+  if (bouton) ouvrirFenetre(bouton);
+});
+
+// Fermeture par le bouton ou par un clic sur le fond sombre (Échap est géré par le navigateur)
+fenetreProjet.addEventListener("click", (evenement) => {
+  if (evenement.target === fenetreProjet || evenement.target.closest("[data-fermer]")) fenetreProjet.close();
+});
+
+// À la fermeture, le focus revient sur le bouton qui a ouvert la fenêtre
+fenetreProjet.addEventListener("close", () => {
+  racine.classList.remove("fenetre-ouverte");
+  if (boutonDeclencheur) boutonDeclencheur.focus();
+});
+
+// Si la capture ne se charge pas, on masque simplement l'image dans la fenêtre
+imageFenetre.addEventListener("error", () => {
+  imageFenetre.hidden = true;
+});

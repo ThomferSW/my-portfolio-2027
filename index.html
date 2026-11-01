@@ -13,13 +13,22 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <nav class="acces-rapides verre" aria-label="Accès rapides">
+    <ul>
+      <li><a href="#contenu">Aller au contenu</a></li>
+      <li><a href="#navigation">Aller à la navigation</a></li>
+      <li><a href="#projets">Aller aux projets</a></li>
+      <li><a href="#accessibilite">Aller aux réglages d’affichage</a></li>
+      <li><a href="#contact">Aller au contact</a></li>
+    </ul>
+  </nav>
   <div class="barre-progression" aria-hidden="true"></div>
 
   <header class="entete">
-    <nav class="navigation verre" aria-label="Navigation principale">
+    <nav id="navigation" class="navigation verre" aria-label="Navigation principale">
       <a class="logo" href="#accueil" aria-label="Thomas Ferreira, retour à l’accueil">TF</a>
-      <ul class="liens">
+      <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="liens-navigation"><span class="barres" aria-hidden="true"></span>Menu</button>
+      <ul id="liens-navigation" class="liens">
         <li><a href="#apropos">À propos</a></li>
         <li><a href="#stage">Stage</a></li>
         <li><a href="#projets">Projets</a></li>
@@ -44,7 +53,7 @@
           </div>
         </div>
         <aside class="carte carte-profil verre" aria-label="Résumé">
-          <p class="monogramme" aria-hidden="true">TF</p>
+          <img class="photo-profil" src="photo-thomas.jpg" alt="Portrait de Thomas Ferreira" width="120" height="155">
           <dl class="liste-infos">
             <div><dt>Formation</dt><dd>BUT MMI, 2ème année</dd></div>
             <div><dt>Lieu</dt><dd>Bussy-Saint-Georges (77)</dd></div>
@@ -91,6 +100,7 @@
         <div class="filtres" role="group" aria-label="Filtrer les projets par catégorie">
           <button class="filtre" type="button" data-filtre="Tous" aria-pressed="true">Tous</button>
           <button class="filtre" type="button" data-filtre="Web" aria-pressed="false">Web</button>
+          <button class="filtre" type="button" data-filtre="Accessibilité" aria-pressed="false">Accessibilité</button>
           <button class="filtre" type="button" data-filtre="Design" aria-pressed="false">Design</button>
           <button class="filtre" type="button" data-filtre="Vidéo" aria-pressed="false">Vidéo</button>
         </div>
@@ -129,8 +139,48 @@
     </section>
   </main>
 
+  <dialog id="fenetre-projet" class="fenetre" aria-labelledby="titre-fenetre">
+    <div class="contenu-fenetre">
+      <div class="entete-fenetre">
+        <span id="categorie-fenetre" class="categorie-projet"></span>
+        <button class="bouton bouton-secondaire" type="button" data-fermer>Fermer</button>
+      </div>
+      <img id="image-fenetre" class="image-projet" alt="" hidden>
+      <h2 id="titre-fenetre"></h2>
+      <p id="description-fenetre"></p>
+      <ul id="outils-fenetre" class="pastilles"></ul>
+      <div id="lien-fenetre"></div>
+    </div>
+  </dialog>
+
   <footer class="pied-page">
-    <p>© 2026 Thomas Ferreira, étudiant en BUT MMI</p>
+    <div class="conteneur grille-pied">
+      <div>
+        <p class="pied-nom">Thomas Ferreira</p>
+        <p>Étudiant en BUT MMI à l’IUT de Champs-sur-Marne. Je cherche un stage de développement web et de création numérique du 12 avril au 11 juin 2027.</p>
+      </div>
+      <nav aria-label="Pied de page">
+        <h2 class="titre-pied">Navigation</h2>
+        <ul>
+          <li><a href="#apropos">À propos</a></li>
+          <li><a href="#stage">Stage</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#accessibilite">Accessibilité</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="titre-pied">Me joindre</h2>
+        <ul>
+          <li><a href="mailto:thomfer06@gmail.com">thomfer06@gmail.com</a></li>
+          <li><a href="tel:+33669131277">06 69 13 12 77</a></li>
+          <li>Bussy-Saint-Georges (77)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="conteneur barre-pied">
+      <p>© 2026 Thomas Ferreira. Site codé à la main en HTML, CSS et JavaScript.</p>
+      <a class="bouton bouton-principal" href="#accueil">Retour en haut</a>
+    </div>
   </footer>
 </body>
 </html>
