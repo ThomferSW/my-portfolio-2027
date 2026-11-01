@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thomas Ferreira – Portfolio, étudiant MMI en recherche de stage</title>
+  <meta name="description" content="Portfolio de Thomas Ferreira, étudiant en BUT MMI, en recherche d’un stage de développement web et de création numérique (avril – juin 2027).">
+  <meta name="theme-color" content="#005187">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <div class="barre-progression" aria-hidden="true"></div>
+
+  <header class="entete">
+    <nav class="navigation verre" aria-label="Navigation principale">
+      <a class="logo" href="#accueil" aria-label="Thomas Ferreira, retour à l’accueil">TF</a>
+      <ul class="liens">
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#stage">Stage</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#accessibilite">Accessibilité</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <section id="accueil" class="heros">
+      <div class="conteneur grille-heros">
+        <div>
+          <h1 class="titre-principal">Thomas <span>Ferreira</span></h1>
+          <p class="accroche">
+            Étudiant en BUT MMI, j’apprends à créer des sites
+            <span class="machine" data-mots="propres|accessibles|agréables à utiliser" aria-hidden="true">propres</span><span class="sr-seulement">propres, accessibles et agréables à utiliser</span>.
+          </p>
+          <div class="boutons">
+            <a class="bouton bouton-principal" href="#projets">Voir mes projets</a>
+            <a class="bouton bouton-secondaire" href="#stage">Mon stage</a>
+          </div>
+        </div>
+        <aside class="carte carte-profil verre" aria-label="Résumé">
+          <p class="monogramme" aria-hidden="true">TF</p>
+          <dl class="liste-infos">
+            <div><dt>Formation</dt><dd>BUT MMI, 2ème année</dd></div>
+            <div><dt>Lieu</dt><dd>Bussy-Saint-Georges (77)</dd></div>
+            <div><dt>Recherche</dt><dd>Un stage en avril 2027</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="apropos" class="section">
+      <div class="conteneur grille-deux">
+        <div>
+          <h2>À propos de moi</h2>
+          <p>Je suis en deuxième année de BUT Métiers du Multimédia et de l’Internet à l’IUT de Champs-sur-Marne. J’y apprends le développement web, le design et la vidéo, avec un intérêt particulier pour le code propre, l’accessibilité et l’expérience utilisateur.</p>
+          <p>Je suis encore en formation : j’aime tester, recommencer et progresser projet après projet. À côté des cours, je fais du drone FPV et du montage vidéo, et je joue au tennis en club.</p>
+        </div>
+        <div>
+          <h3>Ce que j’apprends</h3>
+          <ul class="pastilles">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP et MySQL</li><li>WordPress</li><li>Figma</li>
+            <li>Photoshop</li><li>InDesign</li><li>Illustrator</li><li>After Effects</li><li>Premiere Pro</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="stage" class="section section-marine">
+      <div class="conteneur">
+        <h2>Je recherche un stage</h2>
+        <p class="introduction">Un stage de développement web et de création numérique, dans une équipe où je peux apprendre et me rendre utile.</p>
+        <dl class="grille-infos">
+          <div class="carte"><dt>Période prévue</dt><dd>Du lundi 12 avril au vendredi 11 juin 2027</dd></div>
+          <div class="carte"><dt>Durée</dt><dd>8 semaines minimum, fin possible jusqu’au 31 août</dd></div>
+          <div class="carte"><dt>Domaine</dt><dd>Développement web, design et vidéo</dd></div>
+          <div class="carte"><dt>Secteur</dt><dd>Autour de Val d’Europe (77)</dd></div>
+        </dl>
+        <a class="bouton bouton-principal" href="mailto:thomfer06@gmail.com?subject=Proposition de stage">Me proposer un stage</a>
+      </div>
+    </section>
+
+    <section id="projets" class="section">
+      <div class="conteneur">
+        <h2>Mes projets</h2>
+        <div class="filtres" role="group" aria-label="Filtrer les projets par catégorie">
+          <button class="filtre" type="button" data-filtre="Tous" aria-pressed="true">Tous</button>
+          <button class="filtre" type="button" data-filtre="Web" aria-pressed="false">Web</button>
+          <button class="filtre" type="button" data-filtre="Design" aria-pressed="false">Design</button>
+          <button class="filtre" type="button" data-filtre="Vidéo" aria-pressed="false">Vidéo</button>
+        </div>
+        <p id="compte-projets" class="sr-seulement" role="status"></p>
+        <ul id="grille-projets" class="grille-projets" role="list"></ul>
+        <noscript><p>Activez JavaScript pour afficher la liste des projets.</p></noscript>
+      </div>
+    </section>
+
+    <section id="accessibilite" class="section section-pale">
+      <div class="conteneur">
+        <h2>L’accessibilité d’abord</h2>
+        <p class="introduction">Pendant mon stage chez OGI, j’ai audité un site selon les critères RGAA et WCAG. Depuis, je construis mes pages en pensant à tout le monde dès le départ.</p>
+        <ul class="grille-infos" role="list">
+          <li class="carte"><h3>HTML sémantique</h3><p>Des titres, des listes et des repères clairs, utiles aux lecteurs d’écran.</p></li>
+          <li class="carte"><h3>Clavier</h3><p>Tout se fait sans souris, avec un focus toujours visible.</p></li>
+          <li class="carte"><h3>Contrastes</h3><p>Des couleurs lisibles, vérifiées sur chaque fond.</p></li>
+          <li class="carte"><h3>Mouvement</h3><p>Les animations respectent votre préférence système.</p></li>
+        </ul>
+        <div class="outils" role="group" aria-label="Préférences d’affichage de ce site">
+          <button class="bouton bouton-secondaire" type="button" data-action="moins" aria-label="Réduire la taille du texte">A−</button>
+          <button class="bouton bouton-secondaire" type="button" data-action="plus" aria-label="Agrandir la taille du texte">A+</button>
+          <button class="bouton bouton-secondaire" type="button" data-action="contraste" aria-pressed="false">Contraste renforcé</button>
+          <button class="bouton bouton-secondaire" type="button" data-action="animation" aria-pressed="false">Réduire les animations</button>
+        </div>
+        <p id="message-preferences" class="sr-seulement" role="status"></p>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="conteneur">
+        <h2>Contact</h2>
+        <p><a href="mailto:thomfer06@gmail.com">thomfer06@gmail.com</a></p>
+        <p><a href="tel:+33669131277">06 69 13 12 77</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied-page">
+    <p>© 2026 Thomas Ferreira, étudiant en BUT MMI</p>
+  </footer>
+</body>
+</html>
