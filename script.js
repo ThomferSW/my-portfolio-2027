@@ -1,417 +1,367 @@
-const racine = document.documentElement;
-racine.classList.add("js");
+const root = document.documentElement;
+root.classList.add("js");
 
-const prefereMoinsDeMouvement = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-/* ---------- Préférences d'accessibilité ---------- */
-
-const messagePreferences = document.querySelector("#message-preferences");
-let preferences = { echelle: 1, contraste: false, sansAnimation: prefereMoinsDeMouvement };
-
-// On récupère les réglages enregistrés (le stockage peut être bloqué par le navigateur)
+/* Theme preference */
+const themeButton = document.querySelector(".theme-toggle");
+let savedTheme = null;
 try {
-  const preferencesEnregistrees = JSON.parse(localStorage.getItem("preferencesPortfolio"));
-  if (preferencesEnregistrees) preferences = { ...preferences, ...preferencesEnregistrees };
-} catch (erreur) {
-  // Pas de stockage disponible : on garde les valeurs par défaut
+  savedTheme = localStorage.getItem("portfolio-theme");
+} catch {
+  // Theme selection still works for the current page when storage is unavailable.
 }
 
-function appliquerPreferences() {
-  racine.style.setProperty("--echelle", preferences.echelle);
-  racine.classList.toggle("contraste-fort", preferences.contraste);
-  racine.classList.toggle("sans-animation", preferences.sansAnimation);
+function setTheme(theme) {
+  if (theme === "dark") root.dataset.theme = "dark";
+  else delete root.dataset.theme;
+  const darkIsActive = theme === "dark";
+  themeButton.setAttribute("aria-label", darkIsActive ? "Activer le thème clair" : "Activer le thème sombre");
+  themeButton.querySelector(".theme-label").textContent = darkIsActive ? "Clair" : "Sombre";
+  themeButton.querySelector(".theme-icon").textContent = darkIsActive ? "☼" : "◐";
+  document.querySelector('meta[name="theme-color"]').content = darkIsActive ? "#141a16" : "#f4f3ed";
+}
 
-  document.querySelector('[data-action="contraste"]').setAttribute("aria-pressed", preferences.contraste);
-  document.querySelector('[data-action="animation"]').setAttribute("aria-pressed", preferences.sansAnimation);
+setTheme(savedTheme === "light" || savedTheme === "dark"
+  ? savedTheme
+  : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
 
+themeButton.addEventListener("click", () => {
+  const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(nextTheme);
   try {
-    localStorage.setItem("preferencesPortfolio", JSON.stringify(preferences));
-  } catch (erreur) {
-    // Enregistrement impossible : le réglage reste valable pour cette visite
-  }
-}
-
-document.querySelectorAll("[data-action]").forEach((bouton) => {
-  bouton.addEventListener("click", () => {
-    const action = bouton.dataset.action;
-
-    if (action === "plus") preferences.echelle = Math.min(1.4, +(preferences.echelle + 0.1).toFixed(1));
-    if (action === "moins") preferences.echelle = Math.max(0.9, +(preferences.echelle - 0.1).toFixed(1));
-    if (action === "contraste") preferences.contraste = !preferences.contraste;
-    if (action === "animation") preferences.sansAnimation = !preferences.sansAnimation;
-
-    appliquerPreferences();
-
-    // Message vocal pour les lecteurs d'écran
-    const messages = {
-      plus: `Taille du texte : ${Math.round(preferences.echelle * 100)} %`,
-      moins: `Taille du texte : ${Math.round(preferences.echelle * 100)} %`,
-      contraste: preferences.contraste ? "Contraste renforcé activé" : "Contraste renforcé désactivé",
-      animation: preferences.sansAnimation ? "Animations réduites" : "Animations activées",
-    };
-    messagePreferences.textContent = messages[action];
-  });
-});
-
-appliquerPreferences();
-
-/* ---------- Photo de profil ---------- */
-
-const photoProfil = document.querySelector(".photo-profil");
-
-// Si la photo est introuvable, on affiche le monogramme à la place
-function afficherMonogramme() {
-  const monogramme = document.createElement("p");
-  monogramme.className = "monogramme";
-  monogramme.setAttribute("aria-hidden", "true");
-  monogramme.textContent = "TF";
-  photoProfil.replaceWith(monogramme);
-}
-
-photoProfil.addEventListener("error", afficherMonogramme);
-// L'erreur a pu se produire avant l'exécution du script
-if (photoProfil.complete && photoProfil.naturalWidth === 0) afficherMonogramme();
-
-/* ---------- Défilement : barre de progression et navbar ---------- */
-
-const barreProgression = document.querySelector(".barre-progression");
-const entete = document.querySelector(".entete");
-let defilementPlanifie = false;
-
-function mettreAJourDefilement() {
-  const hauteurDefilable = racine.scrollHeight - window.innerHeight;
-  const ratio = hauteurDefilable > 0 ? window.scrollY / hauteurDefilable : 0;
-
-  barreProgression.style.transform = `scaleX(${ratio})`;
-  entete.classList.toggle("defilee", window.scrollY > 20);
-}
-
-// requestAnimationFrame évite de recalculer à chaque pixel de défilement
-window.addEventListener(
-  "scroll",
-  () => {
-    if (defilementPlanifie) return;
-    defilementPlanifie = true;
-    requestAnimationFrame(() => {
-      mettreAJourDefilement();
-      defilementPlanifie = false;
-    });
-  },
-  { passive: true }
-);
-mettreAJourDefilement();
-
-/* ---------- Lien actif de la navbar ---------- */
-
-const liensNavigation = document.querySelectorAll(".liens a");
-
-const observateurSections = new IntersectionObserver(
-  (entrees) => {
-    entrees.forEach((entree) => {
-      if (!entree.isIntersecting) return;
-
-      liensNavigation.forEach((lien) => {
-        const estActif = lien.getAttribute("href") === `#${entree.target.id}`;
-        lien.classList.toggle("actif", estActif);
-
-        if (estActif) lien.setAttribute("aria-current", "location");
-        else lien.removeAttribute("aria-current");
-      });
-    });
-  },
-  // La section "active" est celle qui croise le milieu de l'écran
-  { rootMargin: "-45% 0px -50% 0px" }
-);
-
-document.querySelectorAll("main section[id]").forEach((section) => observateurSections.observe(section));
-
-/* ---------- Effet machine à écrire ---------- */
-
-const elementMachine = document.querySelector(".machine");
-const attendre = (duree) => new Promise((resolve) => setTimeout(resolve, duree));
-
-async function ecrireEnBoucle() {
-  const mots = elementMachine.dataset.mots.split("|");
-  let indexMot = 0;
-
-  while (true) {
-    const mot = mots[indexMot];
-
-    // Si les animations sont réduites, on affiche simplement le premier mot
-    if (preferences.sansAnimation) {
-      elementMachine.textContent = mots[0];
-      indexMot = 0;
-      await attendre(500);
-      continue;
-    }
-
-    for (let lettres = 0; lettres <= mot.length; lettres++) {
-      elementMachine.textContent = mot.slice(0, lettres);
-      await attendre(90);
-    }
-    await attendre(1600);
-
-    for (let lettres = mot.length; lettres >= 0; lettres--) {
-      elementMachine.textContent = mot.slice(0, lettres);
-      await attendre(45);
-    }
-    indexMot = (indexMot + 1) % mots.length;
-  }
-}
-ecrireEnBoucle();
-
-/* ---------- Lueur qui suit la souris sur les cartes ---------- */
-
-document.addEventListener("pointermove", (evenement) => {
-  const carte = evenement.target.closest(".carte");
-  if (!carte) return;
-
-  const zone = carte.getBoundingClientRect();
-  carte.style.setProperty("--x", `${evenement.clientX - zone.left}px`);
-  carte.style.setProperty("--y", `${evenement.clientY - zone.top}px`);
-});
-
-/* ---------- Menu d'accès rapides (clavier et lecteurs d'écran) ---------- */
-
-document.querySelectorAll(".acces-rapides a").forEach((lien) => {
-  lien.addEventListener("click", (evenement) => {
-    const cible = document.querySelector(lien.getAttribute("href"));
-    if (!cible) return;
-
-    // On déplace vraiment le focus : le lecteur d'écran lit alors la cible
-    evenement.preventDefault();
-    cible.setAttribute("tabindex", "-1");
-    cible.focus({ preventScroll: true });
-    cible.scrollIntoView({ behavior: preferences.sansAnimation ? "auto" : "smooth" });
-  });
-});
-
-/* ---------- Menu burger (mobile) ---------- */
-
-const boutonMenu = document.querySelector(".bouton-menu");
-const listeLiens = document.querySelector("#liens-navigation");
-
-function basculerMenu(ouvrir) {
-  listeLiens.classList.toggle("ouvert", ouvrir);
-  boutonMenu.setAttribute("aria-expanded", ouvrir);
-}
-
-boutonMenu.addEventListener("click", () => {
-  basculerMenu(boutonMenu.getAttribute("aria-expanded") !== "true");
-});
-
-// Le menu se ferme après un clic sur un lien ou en dehors de la navigation
-listeLiens.addEventListener("click", (evenement) => {
-  if (evenement.target.closest("a")) basculerMenu(false);
-});
-document.addEventListener("click", (evenement) => {
-  if (!evenement.target.closest(".navigation")) basculerMenu(false);
-});
-
-// La touche Échap ferme le menu et ramène le focus sur le bouton
-document.addEventListener("keydown", (evenement) => {
-  if (evenement.key === "Escape" && listeLiens.classList.contains("ouvert")) {
-    basculerMenu(false);
-    boutonMenu.focus();
+    localStorage.setItem("portfolio-theme", nextTheme);
+  } catch {
+    // Theme selection remains active until the page is closed.
   }
 });
 
-// Si l'écran devient assez large, on referme le menu mobile
-window.matchMedia("(min-width: 40.01rem)").addEventListener("change", (evenement) => {
-  if (evenement.matches) basculerMenu(false);
+/* Mobile navigation with Escape and focus return support. */
+const menuButton = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector("#liens-navigation");
+
+function setMenuOpen(isOpen) {
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+  menuButton.querySelector(".menu-label").textContent = isOpen ? "Fermer" : "Menu";
+  navLinks.classList.toggle("is-open", isOpen);
+}
+
+menuButton.addEventListener("click", () => {
+  setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
 });
 
-/* ---------- Projets : données, affichage et filtres ---------- */
+navLinks.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenuOpen(false);
+});
 
-// Pour ajouter un projet, copiez un objet. Pour une capture : image: "images/mon-projet.jpg" et texteAlternatif: "ce que montre la capture"
-const projets = [
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".navigation")) setMenuOpen(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+    setMenuOpen(false);
+    menuButton.focus();
+  }
+});
+
+window.matchMedia("(min-width: 42.01rem)").addEventListener("change", (event) => {
+  if (event.matches) setMenuOpen(false);
+});
+
+/* Highlight the current section in the main navigation. */
+const navAnchors = document.querySelectorAll(".nav-links a");
+const sectionObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    for (const link of navAnchors) {
+      const current = link.hash === `#${entry.target.id}`;
+      if (current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+}, { rootMargin: "-42% 0px -52% 0px" });
+
+document.querySelectorAll("main section[id]").forEach((section) => sectionObserver.observe(section));
+
+/* Project content is kept as data and rendered with text nodes. */
+const projects = [
   {
-    titre: "Refonte du site OGI77",
-    categorie: "Web",
-    description: "Site complet en HTML, CSS et JavaScript à partir de maquettes Figma : carrousel accessible, menu burger et pages internes. Réalisé pendant mon stage.",
-    outils: ["HTML", "CSS", "JavaScript", "Figma"],
-    image: "",
-    texteAlternatif: "",
-    lien: "",
+    title: "ChocoVentory",
+    category: "Web",
+    description: "Une application de gestion de stock de chocolats : base de données relationnelle, gestion des marques et catégories, formulaire d’ajout et tri côté interface.",
+    tools: ["PHP", "MySQL", "JavaScript"],
+    index: "01",
   },
   {
-    titre: "Audit du site ogi77.fr",
-    categorie: "Accessibilité",
-    description: "Rapport d’audit sur l’UX, l’accessibilité (RGAA et WCAG), le SEO, la technique et le design, avec les points forts et les points à corriger.",
-    outils: ["RGAA", "WCAG", "SEO"],
-    image: "",
-    texteAlternatif: "",
-    lien: "",
+    title: "SAÉ À table",
+    category: "Design",
+    description: "Exploration UX autour du tri de recettes selon les restrictions alimentaires : persona, parcours utilisateur et zoning d’une fonctionnalité pensée pour simplifier le choix.",
+    tools: ["UX", "FigJam"],
+    index: "02",
   },
   {
-    titre: "Site du Marathon des Sables Handisport",
-    categorie: "Web",
-    description: "Site vitrine de plusieurs pages pour le projet MDSH 2027, réalisé en équipe de 4, avec une parallaxe 3D en CSS pur sur l’accueil.",
-    outils: ["HTML", "CSS", "JavaScript"],
-    image: "",
-    texteAlternatif: "",
-    lien: "",
+    title: "Making-of pour TF1",
+    category: "Vidéo",
+    description: "Making-of vertical au format 9:16 destiné aux réseaux sociaux. Une expérience de tournage et de narration visuelle avec stabilisateur DJI Ronin et Canon EOS R100.",
+    tools: ["Tournage", "DJI Ronin", "Canon EOS R100"],
+    index: "03",
   },
   {
-    titre: "ChocoVentory",
-    categorie: "Web",
-    description: "Gestion d’un stock de chocolats : base de données avec chocolats, marques et catégories, formulaire d’ajout et tri en JavaScript.",
-    outils: ["PHP", "MySQL", "JavaScript"],
-    image: "",
-    texteAlternatif: "",
-    lien: "",
+    title: "Refonte du site OGI77",
+    category: "Web",
+    description: "Refonte d’un site réalisée à partir de maquettes Figma pendant mon stage : intégration de pages, navigation responsive et composants interactifs.",
+    tools: ["HTML", "CSS", "JavaScript", "Figma"],
+    index: "04",
   },
   {
-    titre: "TutoBrico",
-    categorie: "Web",
-    description: "Mini-blog de bricolage en PHP, organisé en modèle, vues et contrôleurs, avec une base de données MySQL via PDO.",
-    outils: ["PHP", "MySQL", "CSS"],
-    image: "",
-    texteAlternatif: "",
-    lien: "",
+    title: "Audit d’accessibilité OGI77",
+    category: "Accessibilité",
+    description: "Évaluation de l’expérience utilisateur, de l’accessibilité selon le RGAA et WCAG, du référencement et de la qualité technique, suivie de pistes d’amélioration.",
+    tools: ["RGAA", "WCAG", "UX"],
+    index: "05",
   },
   {
-    titre: "Internet Facile",
-    categorie: "Web",
-    description: "Site WordPress : compositions de blocs Gutenberg, grille de cartes d’événements en HTML et CSS, police intégrée avec @font-face.",
-    outils: ["WordPress", "HTML", "CSS"],
-    image: "",
-    texteAlternatif: "",
-    lien: "https://internet-facile.ferreira.projetsmmichamps.fr",
+    title: "Marathon des Sables Handisport",
+    category: "Web",
+    description: "Site vitrine multipage réalisé en équipe de quatre pour le projet MDSH 2027, avec une parallaxe en CSS sur la page d’accueil.",
+    tools: ["HTML", "CSS", "JavaScript", "Équipe"],
+    index: "06",
   },
   {
-    titre: "DATA'SOUND",
-    categorie: "Design",
-    description: "Dataviz sur la musique avec l’API Discogs : nombre de sorties par genre, de 1970 à 2020, avec un curseur d’années. Projet en cours.",
-    outils: ["Figma", "API Discogs"],
-    image: "",
-    texteAlternatif: "",
-    lien: "",
+    title: "TutoBrico",
+    category: "Web",
+    description: "Mini-blog de bricolage en PHP structuré en modèle, vues et contrôleurs, avec une base de données MySQL utilisée via PDO.",
+    tools: ["PHP", "MySQL", "PDO"],
+    index: "07",
   },
   {
-    titre: "Tri par restriction alimentaire",
-    categorie: "Design",
-    description: "Projet UX : persona, user flow et zoning d’une fonctionnalité qui trie les recettes selon les restrictions alimentaires.",
-    outils: ["FigJam"],
-    image: "",
-    texteAlternatif: "",
-    lien: "",
+    title: "Internet Facile",
+    category: "Web",
+    description: "Site WordPress qui combine des blocs Gutenberg, une grille d’événements intégrée en HTML et CSS et une typographie intégrée au site.",
+    tools: ["WordPress", "HTML", "CSS"],
+    index: "08",
+    link: "https://internet-facile.ferreira.projetsmmichamps.fr",
   },
   {
-    titre: "Application contre le gaspillage",
-    categorie: "Design",
-    description: "Prototype d’une application mobile fictive contre le gaspillage alimentaire, réalisé en groupe.",
-    outils: ["Figma"],
-    image: "",
-    texteAlternatif: "",
-    lien: "",
+    title: "DATA'SOUND",
+    category: "Design",
+    description: "Concept de datavisualisation autour des sorties musicales et des genres, avec l’API Discogs et un curseur pour explorer les années 1970 à 2020.",
+    tools: ["Figma", "API Discogs", "Datavisualisation"],
+    index: "09",
   },
   {
-    titre: "Livret A5",
-    categorie: "Design",
-    description: "Livret conçu puis imprimé dans le cadre d’un projet individuel.",
-    outils: ["InDesign", "Photoshop"],
-    image: "",
-    texteAlternatif: "",
-    lien: "",
+    title: "Application anti-gaspillage",
+    category: "Design",
+    description: "Prototype d’application mobile fictive imaginé en groupe pour sensibiliser au gaspillage alimentaire.",
+    tools: ["Figma", "Prototypage"],
+    index: "10",
   },
   {
-    titre: "Making-of pour TF1",
-    categorie: "Vidéo",
-    description: "Making-of vertical 9:16 pour les réseaux sociaux, tourné avec un DJI Ronin et un Canon EOS R100.",
-    outils: ["DJI Ronin", "Canon EOS R100"],
-    image: "",
-    texteAlternatif: "",
-    lien: "",
+    title: "Livret A5",
+    category: "Design",
+    description: "Conception puis impression d’un livret au format A5 dans le cadre d’un projet individuel.",
+    tools: ["InDesign", "Photoshop"],
+    index: "11",
   },
 ];
 
-const grilleProjets = document.querySelector("#grille-projets");
-const comptesProjets = document.querySelector("#compte-projets");
-const boutonsFiltre = document.querySelectorAll(".filtre");
+const projectGrid = document.querySelector("#project-grid");
+const projectCount = document.querySelector("#project-count");
+const filterButtons = document.querySelectorAll(".filter-button");
 
-function afficherProjets(categorie) {
-  const projetsAffiches = categorie === "Tous" ? projets : projets.filter((projet) => projet.categorie === categorie);
+function renderProjects(category) {
+  const visibleProjects = category === "Tous"
+    ? projects
+    : projects.filter((project) => project.category === category);
 
-  grilleProjets.innerHTML = projetsAffiches
-    .map(
-      (projet) => `
-        <li class="carte carte-projet">
-          ${projet.image ? `<img class="image-projet" src="${projet.image}" alt="${projet.texteAlternatif || `Capture d’écran du projet ${projet.titre}`}" width="1200" height="750" loading="lazy">` : ""}
-          <span class="categorie-projet">${projet.categorie}</span>
-          <h3>${projet.titre}</h3>
-          <p class="resume-projet">${projet.description}</p>
-          <ul class="pastilles">${projet.outils.map((outil) => `<li>${outil}</li>`).join("")}</ul>
-          <button class="bouton bouton-secondaire" type="button" data-projet="${projets.indexOf(projet)}">Voir le détail<span class="sr-seulement"> du projet ${projet.titre}</span></button>
-        </li>`
-    )
-    .join("");
+  projectGrid.replaceChildren();
+  for (const project of visibleProjects) {
+    const card = document.createElement("li");
+    const article = document.createElement("article");
+    article.className = "project-card";
 
-  // Annonce le résultat du filtre aux lecteurs d'écran
-  comptesProjets.textContent = `${projetsAffiches.length} projet${projetsAffiches.length > 1 ? "s" : ""} affiché${projetsAffiches.length > 1 ? "s" : ""}`;
-}
+    const topLine = document.createElement("div");
+    topLine.className = "project-card-top";
+    const number = document.createElement("span");
+    number.className = "project-number";
+    number.textContent = `PROJET ${project.index}`;
+    const categoryLabel = document.createElement("span");
+    categoryLabel.className = "project-category";
+    categoryLabel.textContent = project.category;
+    topLine.append(number, categoryLabel);
 
-boutonsFiltre.forEach((bouton) => {
-  bouton.addEventListener("click", () => {
-    boutonsFiltre.forEach((autre) => autre.setAttribute("aria-pressed", autre === bouton));
-    afficherProjets(bouton.dataset.filtre);
-  });
-});
+    const title = document.createElement("h3");
+    title.textContent = project.title;
+    const description = document.createElement("p");
+    description.textContent = project.description;
 
-afficherProjets("Tous");
+    const bottomLine = document.createElement("div");
+    bottomLine.className = "project-card-bottom";
+    const tags = document.createElement("ul");
+    tags.className = "project-tags";
+    for (const tool of project.tools.slice(0, 3)) {
+      const tag = document.createElement("li");
+      tag.textContent = tool;
+      tags.append(tag);
+    }
+    const detailsButton = document.createElement("button");
+    detailsButton.className = "project-open";
+    detailsButton.type = "button";
+    detailsButton.dataset.projectIndex = project.index;
+    detailsButton.setAttribute("aria-label", `Voir le détail du projet ${project.title}`);
+    detailsButton.textContent = "Détails ↗";
+    bottomLine.append(tags, detailsButton);
 
-// Une capture introuvable (nom de fichier erroné) est retirée au lieu d'afficher une image cassée
-grilleProjets.addEventListener("error", (evenement) => {
-  if (evenement.target.matches(".image-projet")) evenement.target.remove();
-}, true);
-
-/* ---------- Fenêtre de détail d'un projet ---------- */
-
-const fenetreProjet = document.querySelector("#fenetre-projet");
-const imageFenetre = document.querySelector("#image-fenetre");
-let boutonDeclencheur = null;
-
-function ouvrirFenetre(bouton) {
-  const projet = projets[bouton.dataset.projet];
-  boutonDeclencheur = bouton;
-
-  document.querySelector("#categorie-fenetre").textContent = projet.categorie;
-  document.querySelector("#titre-fenetre").textContent = projet.titre;
-  document.querySelector("#description-fenetre").textContent = projet.description;
-
-  imageFenetre.hidden = !projet.image;
-  if (projet.image) {
-    imageFenetre.src = projet.image;
-    imageFenetre.alt = projet.texteAlternatif || `Capture d’écran du projet ${projet.titre}`;
+    article.append(topLine, title, description, bottomLine);
+    card.append(article);
+    projectGrid.append(card);
   }
-  document.querySelector("#outils-fenetre").innerHTML = projet.outils.map((outil) => `<li>${outil}</li>`).join("");
-  document.querySelector("#lien-fenetre").innerHTML = projet.lien
-    ? `<a class="bouton bouton-principal" href="${projet.lien}">Visiter le site<span class="sr-seulement"> ${projet.titre}</span></a>`
-    : "";
 
-  // showModal() bloque le reste de la page et piège le focus dans la fenêtre
-  racine.classList.add("fenetre-ouverte");
-  fenetreProjet.showModal();
+  const count = visibleProjects.length;
+  projectCount.textContent = `${count} projet${count > 1 ? "s" : ""} affiché${count > 1 ? "s" : ""}.`;
 }
 
-// Un seul écouteur pour toutes les cartes (délégation d'événements)
-grilleProjets.addEventListener("click", (evenement) => {
-  const bouton = evenement.target.closest("[data-projet]");
-  if (bouton) ouvrirFenetre(bouton);
+for (const button of filterButtons) {
+  button.addEventListener("click", () => {
+    for (const otherButton of filterButtons) {
+      otherButton.setAttribute("aria-pressed", String(otherButton === button));
+    }
+    renderProjects(button.dataset.filter);
+  });
+}
+
+renderProjects("Tous");
+
+/* Native dialog provides modal focus management; return focus to its opener on close. */
+const projectDialog = document.querySelector("#project-dialog");
+const dialogTitle = document.querySelector("#dialog-title");
+const dialogCategory = document.querySelector("#dialog-category");
+const dialogDescription = document.querySelector("#dialog-description");
+const dialogTools = document.querySelector("#dialog-tools-list");
+const dialogIndex = document.querySelector("#dialog-index");
+const dialogLink = document.querySelector("#dialog-link");
+let dialogOpener = null;
+
+projectGrid.addEventListener("click", (event) => {
+  const trigger = event.target.closest("[data-project-index]");
+  if (!trigger) return;
+  const project = projects.find((item) => item.index === trigger.dataset.projectIndex);
+  if (!project) return;
+
+  dialogOpener = trigger;
+  dialogTitle.textContent = project.title;
+  dialogCategory.textContent = project.category;
+  dialogDescription.textContent = project.description;
+  dialogIndex.textContent = `PROJET ${project.index}`;
+  dialogTools.replaceChildren();
+  for (const tool of project.tools) {
+    const tag = document.createElement("li");
+    tag.textContent = tool;
+    dialogTools.append(tag);
+  }
+  dialogLink.replaceChildren();
+  if (project.link) {
+    const link = document.createElement("a");
+    link.className = "button button-dark";
+    link.href = project.link;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.append(document.createTextNode("Visiter le site "));
+    const newTabNote = document.createElement("span");
+    newTabNote.className = "sr-only";
+    newTabNote.textContent = "(nouvel onglet)";
+    link.append(newTabNote);
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+    link.append(arrow);
+    dialogLink.append(link);
+  }
+  projectDialog.showModal();
 });
 
-// Fermeture par le bouton ou par un clic sur le fond sombre (Échap est géré par le navigateur)
-fenetreProjet.addEventListener("click", (evenement) => {
-  if (evenement.target === fenetreProjet || evenement.target.closest("[data-fermer]")) fenetreProjet.close();
+projectDialog.addEventListener("click", (event) => {
+  if (event.target === projectDialog || event.target.closest("[data-close-dialog]")) {
+    projectDialog.close();
+  }
 });
 
-// À la fermeture, le focus revient sur le bouton qui a ouvert la fenêtre
-fenetreProjet.addEventListener("close", () => {
-  racine.classList.remove("fenetre-ouverte");
-  if (boutonDeclencheur) boutonDeclencheur.focus();
+projectDialog.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    projectDialog.close();
+  }
 });
 
-// Si la capture ne se charge pas, on masque simplement l'image dans la fenêtre
-imageFenetre.addEventListener("error", () => {
-  imageFenetre.hidden = true;
+projectDialog.addEventListener("close", () => {
+  dialogOpener?.focus();
 });
+
+/* Respect the operating-system motion preference and offer an explicit override. */
+const motionButton = document.querySelector(".motion-toggle");
+const motionStatus = document.querySelector("#motion-status");
+let reduceMotion = reducedMotionPreference.matches;
+
+function applyMotionPreference() {
+  root.classList.toggle("reduce-motion", reduceMotion);
+  motionButton.setAttribute("aria-pressed", String(reduceMotion));
+  motionButton.querySelector(".motion-label").textContent = reduceMotion
+    ? "Animations réduites"
+    : "Réduire les animations";
+}
+
+applyMotionPreference();
+motionButton.addEventListener("click", () => {
+  reduceMotion = !reduceMotion;
+  applyMotionPreference();
+  motionStatus.textContent = reduceMotion ? "Animations réduites." : "Animations autorisées.";
+});
+
+reducedMotionPreference.addEventListener("change", (event) => {
+  reduceMotion = event.matches;
+  applyMotionPreference();
+});
+
+/* Contact form validation reports errors beside their fields, then opens an email draft. */
+const contactForm = document.querySelector("#contact-form");
+const formStatus = document.querySelector("#form-status");
+const formFields = [...contactForm.querySelectorAll("input, textarea")];
+
+function updateFieldError(field) {
+  const error = document.querySelector(`#${field.id}-error`);
+  field.removeAttribute("aria-invalid");
+  error.textContent = "";
+  if (field.validity.valueMissing) error.textContent = "Ce champ est obligatoire.";
+  else if (field.validity.typeMismatch) error.textContent = "Saisissez une adresse e-mail valide.";
+  if (error.textContent) field.setAttribute("aria-invalid", "true");
+  return !error.textContent;
+}
+
+for (const field of formFields) {
+  field.addEventListener("input", () => {
+    updateFieldError(field);
+    formStatus.textContent = "";
+  });
+}
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  let firstInvalidField = null;
+  for (const field of formFields) {
+    if (!updateFieldError(field) && !firstInvalidField) firstInvalidField = field;
+  }
+  if (firstInvalidField) {
+    formStatus.textContent = "Vérifiez les champs signalés avant de continuer.";
+    firstInvalidField.focus();
+    return;
+  }
+
+  const values = new FormData(contactForm);
+  const subject = `Message portfolio de ${values.get("nom")}`;
+  const body = `${values.get("message")}\n\nRépondre à : ${values.get("email")}`;
+  formStatus.textContent = "Votre application de messagerie va s’ouvrir avec le message préparé.";
+  window.location.href = `mailto:thomfer06@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+
+document.querySelector("#current-year").textContent = String(new Date().getFullYear());
