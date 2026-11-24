@@ -1,0 +1,154 @@
+import { Icon } from "@iconify/react/dist/iconify.js";
+import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
+import { projects } from "../constants";
+import { useRef, useState } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+
+const Works = () => {
+  const overlayRefs = useRef([]);
+  const previewRef = useRef(null);
+  const moveX = useRef(null);
+  const moveY = useRef(null);
+  const [currentIndex, setCurrentIndex] = useState(null);
+  const text = `Des concepts de boutiques présents dans les ressources du projet,
+présentés ici comme des explorations d’interface.`;
+
+  useGSAP(() => {
+    moveX.current = gsap.quickTo(previewRef.current, "x", {
+      duration: 1.1,
+      ease: "power3.out",
+    });
+    moveY.current = gsap.quickTo(previewRef.current, "y", {
+      duration: 1.1,
+      ease: "power3.out",
+    });
+
+    gsap.from(".project-row", {
+      y: 50,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.12,
+      ease: "power2.out",
+      scrollTrigger: { trigger: "#work", start: "top 75%" },
+    });
+  }, []);
+
+  const handleMouseEnter = (index) => {
+    if (window.innerWidth < 768) return;
+    setCurrentIndex(index);
+    const overlay = overlayRefs.current[index];
+    if (overlay) {
+      gsap.killTweensOf(overlay);
+      gsap.fromTo(
+        overlay,
+        { clipPath: "inset(100% 0 0)" },
+        { clipPath: "inset(0% 0 0)", duration: 0.25, ease: "power2.out" }
+      );
+    }
+    gsap.to(previewRef.current, {
+      autoAlpha: 1,
+      scale: 1,
+      duration: 0.25,
+      ease: "power2.out",
+    });
+  };
+
+  const handleMouseLeave = (index) => {
+    if (window.innerWidth < 768) return;
+    setCurrentIndex(null);
+    const overlay = overlayRefs.current[index];
+    if (overlay) {
+      gsap.killTweensOf(overlay);
+      gsap.to(overlay, {
+        clipPath: "inset(100% 0 0)",
+        duration: 0.2,
+        ease: "power2.in",
+      });
+    }
+    gsap.to(previewRef.current, {
+      autoAlpha: 0,
+      scale: 0.96,
+      duration: 0.25,
+      ease: "power2.out",
+    });
+  };
+
+  const handleMouseMove = (event) => {
+    if (window.innerWidth < 768) return;
+    moveX.current(event.clientX + 24);
+    moveY.current(event.clientY + 24);
+  };
+
+  return (
+    <section id="work" className="flex min-h-screen flex-col">
+      <AnimatedHeaderSection
+        subTitle={"Sélection · Concepts & explorations"}
+        title={"Projets"}
+        text={text}
+        textColor={"text-black"}
+        withScrollTrigger
+      />
+      <div className="relative flex flex-col px-6 sm:px-10" onMouseMove={handleMouseMove}>
+        {projects.map((project, index) => (
+          <article
+            key={project.id}
+            className="project-row group relative flex flex-col gap-1 py-5"
+            onMouseEnter={() => handleMouseEnter(index)}
+            onMouseLeave={() => handleMouseLeave(index)}
+          >
+            <div
+              ref={(el) => {
+                overlayRefs.current[index] = el;
+              }}
+              className="pointer-events-none absolute inset-0 hidden bg-[#11110f] md:block"
+              style={{ clipPath: "inset(100% 0 0)" }}
+            />
+            <div className="relative z-10 flex items-center justify-between gap-4 transition-all duration-300 md:group-hover:px-4 md:group-hover:text-[#eeeae2]">
+              <div className="flex items-baseline gap-4">
+                <span className="text-xs text-black/45 md:group-hover:text-white/45">
+                  0{index + 1}
+                </span>
+                <h2 className="text-xl leading-tight sm:text-2xl lg:text-3xl">
+                  {project.name}
+                </h2>
+              </div>
+              <Icon icon="lucide:arrow-up-right" className="size-5 shrink-0" />
+            </div>
+            <div className="relative z-10 h-px w-full bg-black/70 transition-colors md:group-hover:bg-white/50" />
+            <div className="relative z-10 flex flex-wrap gap-x-3 gap-y-1 text-[10px] uppercase tracking-wider text-black/65 transition-all sm:gap-x-5 sm:text-xs md:group-hover:px-4 md:group-hover:text-white/70">
+              <span>{project.category}</span>
+            </div>
+            <p className="relative z-10 mt-2 max-w-2xl text-sm text-black/60 md:group-hover:px-4 md:group-hover:text-white/65">
+              {project.description}
+            </p>
+            <div className="relative mt-3 aspect-[4/3] overflow-hidden rounded-lg md:hidden">
+              <img
+                src={project.image}
+                alt={`Aperçu du concept ${project.name}`}
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </article>
+        ))}
+        <div
+          ref={previewRef}
+          aria-hidden="true"
+          className="pointer-events-none fixed left-0 top-0 z-50 hidden w-[min(42vw,560px)] overflow-hidden border border-white/20 shadow-2xl md:block"
+          style={{ opacity: 0, visibility: "hidden", scale: 0.96 }}
+        >
+          {currentIndex !== null && (
+            <img
+              src={projects[currentIndex].image}
+              alt=""
+              className="aspect-[4/3] w-full object-cover"
+            />
+          )}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Works;
