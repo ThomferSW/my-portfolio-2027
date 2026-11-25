@@ -51,42 +51,42 @@ export const projects = [
       "Rédaction d’un dossier d’audit du site existant : UX, accessibilité RGAA/WCAG, SEO, technique, esthétique et design.",
       "Refonte et développement d’un site web sur mesure en HTML/CSS/JS à partir de maquettes Figma.",
     ],
-    image: "/assets/projects/mobile-accessories-store.jpg",
+    image: "/assets/projects/ogi.PNG",
   },
   {
     id: 2,
     name: "Making-of pour TF1",
     description:
       "Réalisation d’un making-of au format 9:16 pour les réseaux sociaux. Vidéos tournées avec un DJI Ronin et un Canon EOS R100.",
-    image: "/assets/projects/plant-shop.jpg",
+    image: "/assets/projects/tf1.jpg",
   },
   {
     id: 3,
     name: "Sites web universitaires",
     description:
       "Réalisation de sites web dans le cadre de projets universitaires en MMI, développés en HTML, CSS, JavaScript et PHP.",
-    image: "/assets/projects/apple-tech-store.jpg",
+    image: "/assets/projects/siteuniv.png",
   },
   {
     id: 4,
     name: "Interview – projet de groupe",
     description:
       "Réalisation d’une interview dans le cadre d’un projet universitaire de groupe. Montage sur Premiere Pro et motion design sur After Effects.",
-    image: "/assets/projects/electronics-store.jpg",
+    videoUrl: "https://www.youtube.com/watch?v=iD3FCIspOMA",
   },
   {
     id: 5,
     name: "Livret A5",
     description:
       "Réalisation et impression d’un livret A5 dans le cadre d’un projet individuel, conçu avec Adobe InDesign et Photoshop.",
-    image: "/assets/projects/home-decor-store.jpg",
+    image: "/assets/projects/Livret%20A5.png",
   },
   {
     id: 6,
     name: "Application mobile fictive",
     description:
       "Création d’une application mobile fictive de lutte contre le gaspillage alimentaire, dans le cadre d’un travail de groupe. Prototype réalisé avec Figma.",
-    image: "/assets/projects/game-store.jpg",
+    image: "/assets/projects/Application%20mobile%20fictive.png",
   },
 ];
 

@@ -35,7 +35,6 @@ const Works = () => {
 
   const handleMouseEnter = (index) => {
     if (window.innerWidth < 768) return;
-    setCurrentIndex(index);
     const overlay = overlayRefs.current[index];
     if (overlay) {
       gsap.killTweensOf(overlay);
@@ -45,6 +44,16 @@ const Works = () => {
         { clipPath: "inset(0% 0 0)", duration: 0.25, ease: "power2.out" }
       );
     }
+    if (!projects[index].image) {
+      setCurrentIndex(null);
+      gsap.to(previewRef.current, {
+        autoAlpha: 0,
+        duration: 0.2,
+        ease: "power2.out",
+      });
+      return;
+    }
+    setCurrentIndex(index);
     gsap.to(previewRef.current, {
       autoAlpha: 1,
       scale: 1,
@@ -136,14 +145,27 @@ const Works = () => {
                 {project.description}
               </p>
             )}
-            <div className="relative mt-3 aspect-[4/3] overflow-hidden rounded-lg md:hidden">
-              <img
-                src={project.image}
-                alt={`Aperçu du projet ${project.name}`}
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-            </div>
+            {project.videoUrl && (
+              <a
+                href={project.videoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative z-10 mt-3 inline-flex min-h-11 w-fit items-center gap-2 border border-[#8e6e44] px-4 py-2 text-sm text-[#8e6e44] transition-colors hover:bg-[#c7a779] hover:text-[#11110f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c7a779] md:group-hover:border-[#c7a779] md:group-hover:text-[#c7a779] md:group-hover:hover:text-[#11110f]"
+              >
+                Voir la vidéo sur YouTube
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {project.image && (
+              <div className="relative mt-3 aspect-[4/3] overflow-hidden rounded-lg md:hidden">
+                <img
+                  src={project.image}
+                  alt={`Aperçu du projet ${project.name}`}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            )}
           </article>
         ))}
         <div
@@ -152,7 +174,7 @@ const Works = () => {
           className="pointer-events-none fixed left-0 top-0 z-50 hidden w-[min(42vw,560px)] overflow-hidden border border-white/20 shadow-2xl md:block"
           style={{ opacity: 0, visibility: "hidden", scale: 0.96 }}
         >
-          {currentIndex !== null && (
+          {currentIndex !== null && projects[currentIndex].image && (
             <img
               src={projects[currentIndex].image}
               alt=""
