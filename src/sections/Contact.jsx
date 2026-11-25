@@ -8,7 +8,7 @@ import gsap from "gsap";
 const Contact = () => {
   const sectionRef = useRef(null);
   const text = `Une idée, une collaboration ou simplement envie
-d’échanger ? Retrouvez-moi sur mes réseaux.`;
+d’échanger ? Retrouvez-moi sur mes réseaux ou par e-mail.`;
   const marqueeItems = ["Imaginons", "Créons", "Donnons vie aux idées"];
 
   useGSAP(
@@ -39,35 +39,31 @@ d’échanger ? Retrouvez-moi sur mes réseaux.`;
           textColor={"text-white"}
           withScrollTrigger
         />
-        <div className="flex flex-col gap-8 px-6 pb-12 sm:px-10 lg:flex-row lg:gap-16">
-          <div className="social-link flex-1">
-            <p className="text-xs uppercase tracking-[0.3em] text-white/45">
+        <div className="px-6 pb-10 sm:px-10 sm:pb-12">
+          <div className="social-link max-w-3xl border-y border-white/25 py-5 sm:py-6">
+            <a
+              href="mailto:thomfer06@gmail.com"
+              className="inline-block min-h-11 text-lg transition-colors hover:text-[#c7a779] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c7a779] sm:text-xl"
+            >
+              thomfer06@gmail.com
+            </a>
+            <p className="mt-6 text-xs uppercase tracking-[0.3em] text-white/45">
               Réseaux & profils
             </p>
-            <div className="my-3 h-px bg-white/25" />
-            <div className="flex flex-wrap gap-x-5 gap-y-3">
+            <div className="mt-3 flex flex-wrap gap-3">
               {socials.map((social) => (
                 <a
                   key={social.name}
                   href={social.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-lg transition-colors hover:text-[#c7a779] sm:text-xl"
+                  className="inline-flex min-h-11 items-center gap-1 border border-white/20 px-4 py-2 text-base transition-colors hover:border-[#c7a779] hover:text-[#c7a779] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c7a779] sm:text-lg"
                 >
                   {social.name}
-                  <span className="ml-1 text-sm" aria-hidden="true">↗</span>
+                  <span className="text-sm" aria-hidden="true">↗</span>
                 </a>
               ))}
             </div>
-          </div>
-          <div className="social-link flex-1 lg:text-right">
-            <p className="text-xs uppercase tracking-[0.3em] text-white/45">
-              Retrouvez mes profils
-            </p>
-            <div className="my-3 h-px bg-white/25" />
-            <p className="text-lg sm:text-xl">
-              GitHub · LinkedIn
-            </p>
           </div>
         </div>
       </div>

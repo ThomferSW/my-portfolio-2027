@@ -14,7 +14,7 @@ Portfolio développé avec React et Vite, avec une scène 3D et des animations s
 - Planète 3D épinglée à l’écran pendant le défilement de l’accueil
 - Navigation animée et adaptée au mobile
 - Présentation des technologies utilisées dans le site
-- Concepts de boutiques e-commerce issus des visuels du projet
+- Projets de stage, universitaires et créatifs
 - Un focus sur l’accessibilité web et les préférences de mouvement réduit
 - Liens vers les profils GitHub et LinkedIn de Thomas Ferreira
 
@@ -29,7 +29,7 @@ Ouvrir ensuite http://localhost:5173.
 
 ## Personnalisation
 
-- Modifier les concepts et les liens sociaux dans `src/constants/index.js`
+- Modifier les projets, leurs visuels et les liens sociaux dans `src/constants/index.js`
 - Mettre à jour les textes de présentation dans `src/sections/Hero.jsx` et `src/sections/About.jsx`
 - Ajuster le modèle et son animation dans `src/components/Planet.jsx`
 

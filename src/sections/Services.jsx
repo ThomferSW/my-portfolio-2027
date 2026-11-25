@@ -37,7 +37,9 @@ const Services = () => {
         <div
           ref={(el) => (serviceRefs.current[index] = el)}
           key={index}
-          className="sticky px-10 pt-6 pb-12 text-white bg-black border-t-2 border-white/30"
+          className={`px-6 pt-6 pb-10 text-white bg-black border-t-2 border-white/30 sm:px-10 sm:pb-12 ${
+            isDesktop ? "sticky" : "relative"
+          }`}
           style={
             isDesktop
               ? {
@@ -49,15 +51,15 @@ const Services = () => {
         >
           <div className="flex items-center justify-between gap-4 font-light">
             <div className="flex flex-col gap-6">
-              <h2 className="text-4xl lg:text-5xl">{service.title}</h2>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl">{service.title}</h2>
               <p className="max-w-4xl text-lg leading-relaxed tracking-wide lg:text-xl text-white/60 text-pretty">
                 {service.description}
               </p>
-              <div className="flex flex-col gap-2 text-2xl sm:gap-4 lg:text-3xl text-white/80">
+              <div className="flex flex-col gap-2 text-xl sm:gap-4 sm:text-2xl lg:text-3xl text-white/80">
                 {service.items.map((item, itemIndex) => (
                   <div key={`item-${index}-${itemIndex}`}>
-                    <h3 className="flex">
-                      <span className="mr-12 text-lg text-white/30">
+                    <h3 className="flex items-baseline">
+                      <span className="mr-4 shrink-0 text-sm text-white/30 sm:mr-12 sm:text-lg">
                         0{itemIndex + 1}
                       </span>
                       {item.title}

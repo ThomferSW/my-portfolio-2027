@@ -45,7 +45,7 @@ Les visuels de boutiques présentés dans la section projets sont des concepts d
         textColor={"text-white"}
         withScrollTrigger={true}
       />
-      <div className="flex flex-col items-center justify-between gap-16 px-10 pb-16 text-xl font-light tracking-wide lg:flex-row md:text-2xl lg:text-3xl text-white/60">
+      <div className="flex flex-col items-center justify-between gap-10 px-6 pb-12 text-lg font-light tracking-wide text-white/60 sm:gap-16 sm:px-10 sm:pb-16 sm:text-xl md:text-2xl lg:flex-row lg:text-3xl">
         <img
           ref={imgRef}
           src="/images/man.jpg"

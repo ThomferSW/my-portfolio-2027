@@ -48,13 +48,13 @@ const AnimatedHeaderSection = ({
           className="relative z-10 flex flex-col justify-center gap-12 pt-16 sm:gap-16"
         >
           <p
-            className={`text-xs sm:text-sm font-light tracking-[0.25rem] sm:tracking-[0.5rem] uppercase px-6 sm:px-10 ${textColor}`}
+            className={`px-6 text-xs font-light uppercase tracking-[0.12em] sm:px-10 sm:text-sm sm:tracking-[0.25em] ${textColor}`}
           >
             {subTitle}
           </p>
           <div className="px-6 sm:px-10">
             <HeadingTag
-              className={`flex flex-col gap-8 uppercase banner-text-responsive sm:gap-16 md:block ${textColor}`}
+              className={`flex flex-wrap items-baseline gap-x-4 gap-y-2 uppercase banner-text-responsive sm:gap-x-8 sm:gap-y-4 md:block ${textColor}`}
             >
               {titleParts.map((part, index) => (
                 <span key={index}>{part} </span>

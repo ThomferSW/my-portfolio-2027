@@ -39,11 +39,14 @@ const ContactSummary = () => {
       className="flex flex-col items-center justify-between min-h-screen gap-12 mt-16"
     >
       <Marquee items={items} />
-      <div className="overflow-hidden font-light text-center contact-text-responsive">
+      <div className="overflow-hidden px-4 text-center font-light leading-[1.15] contact-text-responsive sm:px-0">
         <p>
           « Créons des <br />
-          <span className="font-normal">expériences</span>{" "}
-          <span className="italic">qui comptent</span> <br />
+          <span className="font-normal">expériences</span>
+          <br className="sm:hidden" />
+          <span className="italic">qui comptent</span>
+          <br className="sm:hidden" />
+          <br className="hidden sm:block" />
           et donnons vie aux <span className="text-gold">idées.</span> »
         </p>
       </div>

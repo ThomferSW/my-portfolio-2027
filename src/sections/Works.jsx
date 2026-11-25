@@ -11,8 +11,7 @@ const Works = () => {
   const moveX = useRef(null);
   const moveY = useRef(null);
   const [currentIndex, setCurrentIndex] = useState(null);
-  const text = `Des concepts de boutiques présents dans les ressources du projet,
-présentés ici comme des explorations d’interface.`;
+  const text = `Une sélection de projets réalisés en stage, dans le cadre de travaux universitaires et de projets créatifs.`;
 
   useGSAP(() => {
     moveX.current = gsap.quickTo(previewRef.current, "x", {
@@ -105,27 +104,42 @@ présentés ici comme des explorations d’interface.`;
               style={{ clipPath: "inset(100% 0 0)" }}
             />
             <div className="relative z-10 flex items-center justify-between gap-4 transition-all duration-300 md:group-hover:px-4 md:group-hover:text-[#eeeae2]">
-              <div className="flex items-baseline gap-4">
-                <span className="text-xs text-black/45 md:group-hover:text-white/45">
+              <div className="flex min-w-0 items-baseline gap-2 sm:gap-4">
+                <span className="shrink-0 text-xs text-black/45 md:group-hover:text-white/45">
                   0{index + 1}
                 </span>
-                <h2 className="text-xl leading-tight sm:text-2xl lg:text-3xl">
+                <h2 className="min-w-0 break-words text-lg leading-tight sm:text-2xl lg:text-3xl">
                   {project.name}
                 </h2>
               </div>
               <Icon icon="lucide:arrow-up-right" className="size-5 shrink-0" />
             </div>
             <div className="relative z-10 h-px w-full bg-black/70 transition-colors md:group-hover:bg-white/50" />
-            <div className="relative z-10 flex flex-wrap gap-x-3 gap-y-1 text-[10px] uppercase tracking-wider text-black/65 transition-all sm:gap-x-5 sm:text-xs md:group-hover:px-4 md:group-hover:text-white/70">
-              <span>{project.category}</span>
-            </div>
-            <p className="relative z-10 mt-2 max-w-2xl text-sm text-black/60 md:group-hover:px-4 md:group-hover:text-white/65">
-              {project.description}
-            </p>
+            {project.period && (
+              <span className="relative z-10 w-fit rounded-full bg-black/10 px-3 py-1 text-xs text-black/70 md:group-hover:ml-4 md:group-hover:bg-white/15 md:group-hover:text-white/80">
+                {project.period}
+              </span>
+            )}
+            {project.organization && (
+              <p className="relative z-10 mt-2 text-sm text-black/70 md:group-hover:px-4 md:group-hover:text-white/75">
+                {project.organization}
+              </p>
+            )}
+            {project.details ? (
+              <ul className="relative z-10 mt-2 max-w-2xl list-disc space-y-1 pl-5 text-sm text-black/60 md:group-hover:pl-9 md:group-hover:text-white/65">
+                {project.details.map((detail) => (
+                  <li key={detail}>{detail}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="relative z-10 mt-2 max-w-2xl text-sm text-black/60 md:group-hover:px-4 md:group-hover:text-white/65">
+                {project.description}
+              </p>
+            )}
             <div className="relative mt-3 aspect-[4/3] overflow-hidden rounded-lg md:hidden">
               <img
                 src={project.image}
-                alt={`Aperçu du concept ${project.name}`}
+                alt={`Aperçu du projet ${project.name}`}
                 loading="lazy"
                 className="h-full w-full object-cover"
               />

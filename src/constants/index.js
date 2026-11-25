@@ -44,51 +44,49 @@ export const servicesData = [
 export const projects = [
   {
     id: 1,
-    name: "Accessoires mobiles",
-    description:
-      "Concept de boutique en ligne pour une sélection d’accessoires de téléphone et de produits compatibles MagSafe.",
+    name: "Stage chez OGI",
+    period: "Juin 2026 · 15 jours",
+    organization: "Organisation Gestion Informatique, Lognes (77)",
+    details: [
+      "Rédaction d’un dossier d’audit du site existant : UX, accessibilité RGAA/WCAG, SEO, technique, esthétique et design.",
+      "Refonte et développement d’un site web sur mesure en HTML/CSS/JS à partir de maquettes Figma.",
+    ],
     image: "/assets/projects/mobile-accessories-store.jpg",
-    category: "Concept e-commerce",
   },
   {
     id: 2,
-    name: "Jardin intérieur",
+    name: "Making-of pour TF1",
     description:
-      "Exploration e-commerce autour des plantes décoratives, avec une interface épurée et un catalogue facile à parcourir.",
+      "Réalisation d’un making-of au format 9:16 pour les réseaux sociaux. Vidéos tournées avec un DJI Ronin et un Canon EOS R100.",
     image: "/assets/projects/plant-shop.jpg",
-    category: "Concept e-commerce",
   },
   {
     id: 3,
-    name: "Univers Apple",
+    name: "Sites web universitaires",
     description:
-      "Concept de marketplace dédiée aux produits et accessoires Apple, organisé autour des catégories et des offres.",
+      "Réalisation de sites web dans le cadre de projets universitaires en MMI, développés en HTML, CSS, JavaScript et PHP.",
     image: "/assets/projects/apple-tech-store.jpg",
-    category: "Concept e-commerce",
   },
   {
     id: 4,
-    name: "Électronique & gadgets",
+    name: "Interview – projet de groupe",
     description:
-      "Maquette de boutique multi-catégories consacrée à l’électronique, aux équipements de la maison et au gaming.",
+      "Réalisation d’une interview dans le cadre d’un projet universitaire de groupe. Montage sur Premiere Pro et motion design sur After Effects.",
     image: "/assets/projects/electronics-store.jpg",
-    category: "Concept e-commerce",
   },
   {
     id: 5,
-    name: "Maison & décoration",
+    name: "Livret A5",
     description:
-      "Piste d’interface pour une sélection de mobilier et d’objets décoratifs, avec une présentation éditoriale.",
+      "Réalisation et impression d’un livret A5 dans le cadre d’un projet individuel, conçu avec Adobe InDesign et Photoshop.",
     image: "/assets/projects/home-decor-store.jpg",
-    category: "Concept e-commerce",
   },
   {
     id: 6,
-    name: "Boutique gaming",
+    name: "Application mobile fictive",
     description:
-      "Concept de boutique de jeux vidéo articulé autour des nouveautés, des meilleures ventes et des genres.",
+      "Création d’une application mobile fictive de lutte contre le gaspillage alimentaire, dans le cadre d’un travail de groupe. Prototype réalisé avec Figma.",
     image: "/assets/projects/game-store.jpg",
-    category: "Concept e-commerce",
   },
 ];
 

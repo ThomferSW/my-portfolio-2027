@@ -94,7 +94,7 @@ const Navbar = () => {
         }}
         className="fixed inset-y-0 right-0 z-40 flex w-full flex-col justify-between bg-[#11110f] px-6 py-24 text-[#eeeae2] sm:px-10 md:w-1/2 md:py-28"
       >
-        <div className="flex flex-col gap-1 text-5xl uppercase sm:text-6xl lg:text-7xl">
+        <div className="flex flex-col gap-1 text-3xl uppercase sm:text-6xl lg:text-7xl">
           {sections.map(([section, label], index) => (
             <div key={section} ref={(el) => (linksRef.current[index] = el)}>
               <a

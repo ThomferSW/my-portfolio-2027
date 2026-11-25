@@ -95,13 +95,13 @@
   --font-amiamie: "Amiamie", sans-serif;
   --font-amiamie-round: "Amiamie-Round", sans-serif;
 
-  --animate-marquee: marquee 40s infinite linear;
+  --animate-marquee: marquee 40s linear infinite;
   @keyframes marquee {
     from {
       transform: translateX(0);
     }
     to {
-      transform: translateX(calc(-100% - var(--gap)));
+      transform: translateX(-50%);
     }
   }
 }
@@ -132,7 +132,7 @@ body {
 }
 
 @utility banner-text-responsive {
-  @apply text-[clamp(3.75rem,12vw,9.5rem)] leading-[0.82] tracking-[-0.06em];
+  @apply text-[clamp(1.75rem,10vw,9.5rem)] leading-[0.9] tracking-[-0.06em] sm:text-[clamp(3.75rem,12vw,9.5rem)];
 }
 
 @utility value-text-responsive {
@@ -144,6 +144,6 @@ body {
 }
 
 @utility contact-text-responsive {
-  @apply text-[clamp(2rem,7vw,6.25rem)];
+  @apply text-[clamp(1.4rem,7vw,6.25rem)];
 }
 
