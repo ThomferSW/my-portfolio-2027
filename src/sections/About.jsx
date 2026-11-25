@@ -9,9 +9,7 @@ const About = () => {
     à l’accessibilité web et à l’expérience de chacun.`;
   const aboutText = `Je suis Thomas Ferreira, développeur web. Je m’intéresse à l’accessibilité web : concevoir des interfaces claires, navigables au clavier et utilisables par le plus grand nombre.
 
-Ce portfolio est construit avec React et Tailwind CSS. J’y utilise GSAP pour animer les interfaces et Three.js avec React Three Fiber pour intégrer une scène 3D qui réagit au défilement. Les animations de la planète sont désactivées si le navigateur indique une préférence pour moins de mouvement.
-
-Les visuels de boutiques présentés dans la section projets sont des concepts d’interface issus des ressources du projet.`;
+Ce portfolio est construit avec React et Tailwind CSS. J’y utilise GSAP pour animer les interfaces et Three.js avec React Three Fiber pour intégrer une scène 3D qui réagit au défilement.`;
   const imgRef = useRef(null);
   useGSAP(() => {
     gsap.to("#about", {
