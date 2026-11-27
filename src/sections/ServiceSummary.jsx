@@ -51,7 +51,7 @@ const ServiceSummary = () => {
         className="flex items-center justify-center gap-3 translate-x-16"
       >
         <p className="font-normal">Développement</p>
-        <div className="w-10 h-1 md:w-32 bg-gold" />
+        <div className="w-10 h-1 md:w-32 bg-palette-mid" />
         <p>Performance</p>
       </div>
       <div
@@ -59,9 +59,9 @@ const ServiceSummary = () => {
         className="flex items-center justify-center gap-3 -translate-x-48"
       >
         <p>Interfaces</p>
-        <div className="w-10 h-1 md:w-32 bg-gold" />
+        <div className="w-10 h-1 md:w-32 bg-palette-mid" />
         <p className="italic">Expériences</p>
-        <div className="w-10 h-1 md:w-32 bg-gold" />
+        <div className="w-10 h-1 md:w-32 bg-palette-mid" />
         <p>Applications</p>
       </div>
       <div id="title-service-4" className="translate-x-48">

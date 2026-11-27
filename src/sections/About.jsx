@@ -35,15 +35,15 @@ Ce portfolio est construit avec React et Tailwind CSS. J’y utilise GSAP pour a
     });
   }, []);
   return (
-    <section id="about" className="min-h-screen bg-black rounded-b-4xl">
+    <section id="about" className="min-h-screen bg-palette-deep rounded-b-4xl">
       <AnimatedHeaderSection
         subTitle={"Un peu plus sur mon approche"}
         title={"À propos"}
         text={text}
-        textColor={"text-white"}
+        textColor={"text-palette-white"}
         withScrollTrigger={true}
       />
-      <div className="flex flex-col items-center justify-between gap-10 px-6 pb-12 text-lg font-light tracking-wide text-white/60 sm:gap-16 sm:px-10 sm:pb-16 sm:text-xl md:text-2xl lg:flex-row lg:text-3xl">
+      <div className="flex flex-col items-center justify-between gap-10 px-6 pb-12 text-lg font-light tracking-wide text-palette-white sm:gap-16 sm:px-10 sm:pb-16 sm:text-xl md:text-2xl lg:flex-row lg:text-3xl">
         <img
           ref={imgRef}
           src="/images/man.jpg"

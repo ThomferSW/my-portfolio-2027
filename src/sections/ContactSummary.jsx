@@ -47,14 +47,14 @@ const ContactSummary = () => {
           <span className="italic">qui comptent</span>
           <br className="sm:hidden" />
           <br className="hidden sm:block" />
-          et donnons vie aux <span className="text-gold">idées.</span> »
+          et donnons vie aux <span className="text-palette-deep">idées.</span> »
         </p>
       </div>
       <Marquee
         items={items2}
         reverse={true}
-        className="text-black bg-transparent border-y-2"
-        iconClassName="stroke-gold stroke-2 text-primary"
+        className="text-palette-deep bg-transparent border-y-2"
+        iconClassName="stroke-palette-mid stroke-2 text-primary"
         icon="material-symbols-light:square"
       />
     </section>

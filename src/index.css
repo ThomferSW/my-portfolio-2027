@@ -88,10 +88,12 @@
   font-display: swap;
 }
 @theme {
-  --color-primary: #eeeae2;
-  --color-DarkLava: #393632;
-  --color-SageGray: #8b8b73;
-  --color-gold: #c7a779;
+  --color-palette-deep: #005187;
+  --color-palette-mid: #4d82bc;
+  --color-palette-blue: #84b6f4;
+  --color-palette-pale: #c4dafa;
+  --color-palette-white: #fcffff;
+  --color-primary: #c4dafa;
   --font-amiamie: "Amiamie", sans-serif;
   --font-amiamie-round: "Amiamie-Round", sans-serif;
 
@@ -107,16 +109,16 @@
 }
 
 body {
-  background: #eeeae2;
-  color: #171715;
+  background: #fcffff;
+  color: #005187;
   scroll-behavior: smooth;
   overflow-x: hidden;
   font-family: var(--font-amiamie);
 }
 
 ::selection {
-  color: #eeeae2;
-  background: #756047;
+  color: #fcffff;
+  background: #005187;
 }
 
 @media (prefers-reduced-motion: reduce) {

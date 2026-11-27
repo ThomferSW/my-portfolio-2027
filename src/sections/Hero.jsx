@@ -48,7 +48,7 @@ GSAP et la 3D pour créer des expériences accessibles et interactives.`;
             title={"Thomas Ferreira"}
             headingLevel={1}
             text={text}
-            textColor={"text-black"}
+            textColor={"text-palette-deep"}
           />
         </div>
         <figure
@@ -58,9 +58,9 @@ GSAP et la 3D pour créer des expériences accessibles et interactives.`;
           <Canvas
             shadows
             camera={{ position: [0, 0, -10], fov: 17.5, near: 1, far: 20 }}
-            dpr={isMobile ? [1, 1] : [1, 1.5]}
+            dpr={isMobile ? [1, 1.5] : [1, 2]}
           >
-            <ambientLight intensity={0.5} />
+            <ambientLight intensity={0.35} />
             <Float speed={reduceMotion ? 0 : 0.5}>
               <Planet
                 scale={isMobile ? 0.56 : 0.8}
@@ -69,31 +69,31 @@ GSAP et la 3D pour créer des expériences accessibles et interactives.`;
                 reduceMotion={reduceMotion}
               />
             </Float>
-            <Environment resolution={256}>
+            <Environment resolution={isMobile ? 256 : 512}>
               <group rotation={[-Math.PI / 3, 4, 1]}>
                 <Lightformer
-                  form={"circle"}
-                  intensity={2}
+                  form={"rect"}
+                  intensity={3}
                   position={[0, 5, -9]}
-                  scale={10}
+                  scale={[10, 4, 1]}
                 />
                 <Lightformer
-                  form={"circle"}
-                  intensity={2}
+                  form={"rect"}
+                  intensity={4}
                   position={[0, 3, 1]}
-                  scale={10}
+                  scale={[8, 1.5, 1]}
                 />
                 <Lightformer
                   form={"circle"}
-                  intensity={2}
+                  intensity={1.5}
                   position={[-5, -1, -1]}
-                  scale={10}
+                  scale={6}
                 />
                 <Lightformer
-                  form={"circle"}
-                  intensity={2}
+                  form={"rect"}
+                  intensity={3}
                   position={[10, 1, 0]}
-                  scale={16}
+                  scale={[3, 9, 1]}
                 />
               </group>
             </Environment>

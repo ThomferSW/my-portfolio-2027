@@ -35,13 +35,13 @@ const App = () => {
     <ReactLenis root className="relative min-h-screen overflow-x-hidden">
       <ScrollTriggerSync />
       {!isReady && (
-        <div className="fixed inset-0 z-[999] flex flex-col items-center justify-center bg-[#11110f] text-[#eeeae2] transition-opacity duration-700 font-light">
+        <div className="fixed inset-0 z-[999] flex flex-col items-center justify-center bg-palette-deep text-palette-white transition-opacity duration-700 font-light">
           <p className="mb-4 text-xl tracking-widest animate-pulse">
             Chargement {Math.floor(progress)} %
           </p>
-          <div className="relative h-1 overflow-hidden rounded w-60 bg-white/20">
+          <div className="relative h-1 overflow-hidden rounded w-60 bg-palette-white/20">
             <div
-              className="absolute top-0 left-0 h-full transition-all duration-300 bg-white"
+              className="absolute top-0 left-0 h-full transition-all duration-300 bg-palette-blue"
               style={{ width: `${progress}%` }}
             ></div>
           </div>

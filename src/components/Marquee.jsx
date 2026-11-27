@@ -2,7 +2,7 @@ import { Icon } from "@iconify/react/dist/iconify.js";
 
 const Marquee = ({
   items,
-  className = "text-white bg-black",
+  className = "text-palette-white bg-palette-deep",
   icon = "mdi:star-four-points",
   iconClassName = "",
   reverse = false,
